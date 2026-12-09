@@ -6,7 +6,9 @@
 >
 > Issue 风格教案：[完整教案 Issue #2](https://github.com/minorcell/mini-claude-code/issues/2)
 >
-> 交互式教学：[CellStack - 从0构建一个 Mini Claude Code](https://stack.mcell.top/topics/build-mini-claude-code)
+> 交互式教学：[minorcell.dev - 从零构建一个 Mini Claude Code](https://minorcell.dev/tutorials/build-mini-claude-code)
+>
+> 项目背景与设计笔记：[minorcell.dev/projects/mini-claude-code](https://minorcell.dev/projects/mini-claude-code)
 
 `mini-claude-code` 是一个 Code Agent 项目。它基于 Go + Bubble Tea，提供终端内的代码读取、工具调用、shell 执行与 todo 管理能力，并将过程保留在同一个 TUI 会话里。
 
