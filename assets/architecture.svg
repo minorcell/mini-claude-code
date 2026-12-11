@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-label="mini-claude-code 工作原理架构图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <style>
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; fill: #475569; }
+      .code { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0f172a; }
+      .badge { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #2563eb; }
+      .label { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; fill: #334155; }
+      .label-green { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; fill: #15803d; }
+      .label-blue { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; fill: #1d4ed8; }
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="880" height="420" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- User Input -->
+  <rect x="32" y="168" width="146" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="105" y="198" text-anchor="middle" class="title">用户输入</text>
+  <text x="105" y="220" text-anchor="middle" class="sub">src/index.ts (REPL)</text>
+
+  <!-- Arrow: User -> Loop -->
+  <line x1="178" y1="204" x2="218" y2="204" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- Agent Loop Container -->
+  <rect x="224" y="28" width="440" height="364" rx="16" fill="#eff6ff" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.8" stroke-dasharray="6 5" />
+  <rect x="242" y="16" width="212" height="24" rx="12" fill="#dbeafe" stroke="#93c5fd" stroke-width="1" />
+  <text x="348" y="32" text-anchor="middle" class="badge">src/loop.ts · Agent Loop</text>
+
+  <!-- LLM Node -->
+  <rect x="274" y="64" width="340" height="74" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8" />
+  <text x="444" y="92" text-anchor="middle" class="code">src/llm.ts</text>
+  <text x="444" y="114" text-anchor="middle" class="sub">POST /chat/completions (messages + tools)</text>
+
+  <!-- Arrow: LLM -> Decision -->
+  <line x1="444" y1="138" x2="444" y2="176" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- Decision Node -->
+  <rect x="344" y="180" width="200" height="48" rx="24" fill="#ffffff" stroke="#64748b" stroke-width="1.6" />
+  <text x="444" y="209" text-anchor="middle" class="title">返回 tool_calls ？</text>
+
+  <!-- Arrow: Decision -> Final Reply (No) -->
+  <line x1="544" y1="204" x2="696" y2="204" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)" />
+  <rect x="572" y="182" width="84" height="20" rx="6" fill="#f8fafc" />
+  <text x="614" y="196" text-anchor="middle" class="label-green">否 · 直接回复</text>
+
+  <!-- Final Reply Node -->
+  <rect x="702" y="168" width="146" height="72" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.8" />
+  <text x="775" y="198" text-anchor="middle" class="title">最终输出</text>
+  <text x="775" y="220" text-anchor="middle" class="sub">更新历史 &amp; 压缩检查</text>
+
+  <!-- Arrow: Decision -> Tools (Yes) -->
+  <line x1="444" y1="228" x2="444" y2="274" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <rect x="454" y="240" width="76" height="20" rx="6" fill="#eff6ff" />
+  <text x="492" y="254" text-anchor="middle" class="label-blue">是 · 执行工具</text>
+
+  <!-- Tools Node -->
+  <rect x="274" y="280" width="340" height="82" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8" />
+  <text x="444" y="308" text-anchor="middle" class="code">src/tools/* + src/safety.ts</text>
+  <text x="444" y="330" text-anchor="middle" class="sub">read_file · write_file · edit_file · grep · bash</text>
+  <text x="444" y="349" text-anchor="middle" class="sub">路径越界拦截 · 危险命令人工确认 · 输出截断</text>
+
+  <!-- Loop-back Arrow: Tools -> LLM -->
+  <path d="M 274 321 L 246 321 L 246 101 L 268 101" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+  <rect x="254" y="244" width="110" height="22" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1" />
+  <text x="309" y="259" text-anchor="middle" class="label-blue">追加 role:"tool"</text>
+</svg>
