@@ -13,7 +13,7 @@ Keep it simple. Keep it right. Keep it easy to learn.
 
 ## 设计理念
 
-很多 Agent 仓库要么把核心循环藏在厚重的 SDK 里，要么被多 Provider 适配和复杂 TUI 淹没。本项目只保留真正核心的部分：
+作为一个面向初学者的教学项目，本仓库刻意不做多 Provider 适配与复杂 TUI，而是把 Coding Agent 拆解到最小可运行形态，方便你在一个晚上从头读完：
 
 - **零运行时依赖**（`"dependencies": {}`）：全程仅用原生 `fetch` 和 Node.js 内置模块，**Node.js ≥ 22.6** 或 **Bun** 无需 `npm install` 即可直接运行。
 - **手写透明 Agent Loop**：[`src/loop.ts`](./src/loop.ts) 完整展示 `user → assistant(tool_calls) → tool → assistant` 循环，没有黑盒封装。

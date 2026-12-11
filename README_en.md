@@ -5,11 +5,11 @@
 **A zero-dependency Coding Agent built from scratch in TypeScript.**
 Keep it simple. Keep it right. Keep it easy to learn.
 
-No AI SDKs, no multi-provider abstractions, no TUI frameworks — just native `fetch`, Node.js built-ins, and ~800 lines of readable TypeScript so you can read the entire codebase in one sitting and see how tools, loops, safety, and context compression actually work.
+Built as a hands-on learning project with native `fetch`, Node.js built-ins, and ~800 lines of readable TypeScript, so you can read the entire codebase in one sitting and see how tools, loops, safety, and context compression work together.
 
-## Why This Repo Exists
+## Design Goals
 
-Most agent repositories hide the core loop inside heavy SDKs or bury it under thousands of lines of UI and provider boilerplate. `mini-claude-code` strips everything back to the essentials:
+To keep the learning curve clear for beginners, `mini-claude-code` intentionally focuses on the minimal runnable core rather than production extras like multi-provider adapters or a full TUI:
 
 - **Zero runtime dependencies** (`"dependencies": {}`) — runs directly on **Node.js ≥ 22.6** or **Bun** without installing a single runtime package.
 - **One explicit loop** — [`src/loop.ts`](./src/loop.ts) shows the full `user → assistant(tool_calls) → tool → assistant` cycle with zero magic.
