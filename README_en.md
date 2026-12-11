@@ -2,39 +2,35 @@
 
 [简体中文](./README.md) | English
 
-**A zero-dependency Coding Agent built from scratch in TypeScript.**
-Keep it simple. Keep it right. Keep it easy to learn.
+> A teaching repository for developers learning how Coding Agents work. Previously built with TypeScript + AI SDK and later experimented with Go + Bubble Tea (archived on the `legacy-go` branch), now rewritten in zero-dependency TypeScript — keeping it simple, right, and easy to learn.
+>
+> Interactive tutorial: [minorcell.dev/tutorials/build-mini-claude-code](https://minorcell.dev/tutorials/build-mini-claude-code)
+>
+> Project overview & notes: [minorcell.dev/projects/mini-claude-code](https://minorcell.dev/projects/mini-claude-code)
 
-Built as a hands-on learning project with native `fetch`, Node.js built-ins, and ~800 lines of readable TypeScript, so you can read the entire codebase in one sitting and see how tools, loops, safety, and context compression work together.
-
-## Design Goals
-
-To keep the learning curve clear for beginners, `mini-claude-code` intentionally focuses on the minimal runnable core rather than production extras like multi-provider adapters or a full TUI:
-
-- **Zero runtime dependencies** (`"dependencies": {}`) — runs directly on **Node.js ≥ 22.6** or **Bun** without installing a single runtime package.
-- **One explicit loop** — [`src/loop.ts`](./src/loop.ts) shows the full `user → assistant(tool_calls) → tool → assistant` cycle with zero magic.
-- **Single standard protocol** — [`src/llm.ts`](./src/llm.ts) speaks plain OpenAI-compatible `/chat/completions`, working out of the box with OpenAI, DeepSeek, OpenRouter, Kimi, Ollama, and any compatible gateway via 3 env vars.
-- **Real safety guards** — workspace path-escape blocking, unique-match file edits, output truncation, and interactive confirmation for risky shell commands.
+`mini-claude-code` is a minimal Coding Agent built with zero runtime dependencies. Using only native `fetch` and Node.js built-ins, it provides file reading, targeted editing, code search, shell execution, and context compression inside a terminal REPL.
 
 ## How It Works
 
 ![mini-claude-code architecture](./assets/architecture-en.svg)
 
-## Quick Start (30 Seconds)
+## Quick Start
 
-Requires **Node.js ≥ 22.6** (native TypeScript execution) or **Bun**.
+Requires **Node.js ≥ 22.6** (native TypeScript execution) or **Bun** — no `npm install` needed:
 
 ```bash
 git clone https://github.com/minorcell/mini-claude-code.git
 cd mini-claude-code
 cp .env.example .env
-# Edit .env and set your API_KEY (plus optional BASE_URL & MODEL)
+# Set API_KEY (and optional BASE_URL / MODEL) in .env
 
 node src/index.ts
 # or: bun src/index.ts
 ```
 
-### Configuration (3 Env Vars)
+### Environment Variables
+
+Speaks the standard OpenAI-compatible `/chat/completions` API:
 
 | Variable | Default | Description |
 | --- | --- | --- |
@@ -52,38 +48,33 @@ API_KEY=sk-... BASE_URL=https://api.deepseek.com/v1 MODEL=deepseek-chat node src
 API_KEY=ollama BASE_URL=http://localhost:11434/v1 MODEL=qwen2.5-coder:14b node src/index.ts
 ```
 
-## Start Here If You Are Learning
+## Repository Structure
 
-1. **5-minute single-file version**: Read [`examples/minimal-loop.ts`](./examples/minimal-loop.ts) (~100 lines, `read_file` + `bash` + one loop):
-   ```bash
-   API_KEY=sk-... node examples/minimal-loop.ts "Summarize package.json"
-   ```
-2. **Full modular version** (`src/`, ~800 lines):
+- `examples/minimal-loop.ts`: Single-file ~100-line starter (`read_file` + `bash` + one loop):
+  ```bash
+  API_KEY=sk-... node examples/minimal-loop.ts "Summarize package.json"
+  ```
+- `src/`: Full implementation (~800 lines):
 
-| File | Responsibility |
+| File | Description |
 | --- | --- |
 | [`src/types.ts`](./src/types.ts) | Core message, tool, and LLM response types |
 | [`src/env.ts`](./src/env.ts) | Minimal `.env` loader & config |
-| [`src/llm.ts`](./src/llm.ts) | Raw `fetch` client for `/chat/completions` |
-| [`src/loop.ts`](./src/loop.ts) | The explicit multi-step Agent Loop |
-| [`src/prompt.ts`](./src/prompt.ts) | System prompt + workspace context |
+| [`src/llm.ts`](./src/llm.ts) | Native `fetch` client for `/chat/completions` |
+| [`src/loop.ts`](./src/loop.ts) | Multi-step Agent Loop |
+| [`src/prompt.ts`](./src/prompt.ts) | System prompt & workspace context |
 | [`src/context.ts`](./src/context.ts) | Token threshold check & history compression |
-| [`src/safety.ts`](./src/safety.ts) | Workspace boundary check, command risk levels, truncation |
-| [`src/tools/`](./src/tools/index.ts) | 5 tools: `read_file`, `write_file`, `edit_file`, `grep`, `bash` |
-| [`src/index.ts`](./src/index.ts) | Minimal terminal REPL (`/help`, `/reset`, `/exit`) |
+| [`src/safety.ts`](./src/safety.ts) | Workspace path guard, command risk levels, output truncation |
+| [`src/tools/`](./src/tools/index.ts) | 5 built-in tools: `read_file`, `write_file`, `edit_file`, `grep`, `bash` |
+| [`src/index.ts`](./src/index.ts) | Terminal REPL (`/help`, `/reset`, `/exit`) |
 
 ## Run Tests
 
-Uses Node's built-in test runner (`node:test`) — still zero dependencies:
+Uses Node's built-in test runner (`node:test`):
 
 ```bash
 node --test tests/*.test.ts
 ```
-
-## Notes
-
-- Interactive tutorial & design notes: [minorcell.dev/tutorials/build-mini-claude-code](https://minorcell.dev/tutorials/build-mini-claude-code) · [minorcell.dev/projects/mini-claude-code](https://minorcell.dev/projects/mini-claude-code)
-- Previous Go + Bubble Tea implementation is archived on the `legacy-go` branch.
 
 ## Contributors
 
