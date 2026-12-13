@@ -2,7 +2,7 @@
 
 简体中文 | [English](./README_en.md)
 
-> 本仓库是一个面向 Agent 开发初学者的教学项目仓库。早期使用 TypeScript + AI SDK 实现，之后尝试过 Golang + Bubble Tea 版本（归档在 `legacy-go` 分支），现在重构为零运行时依赖的纯 TypeScript 实现，保持代码简单、直接、易于阅读。
+> 本仓库是一个面向 Agent 开发初学者的教学项目仓库。
 >
 > Bilibili 视频教学：[Agent 到底是什么？从原理、开发到落地的一次真实分享；2026 年 3 月 14 日 - 华中科技大学](https://www.bilibili.com/video/BV1eiwRzPE4n/)
 >
